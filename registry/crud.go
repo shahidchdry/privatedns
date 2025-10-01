@@ -14,7 +14,7 @@ type Domain struct {
 	Value string
 }
 
-func addDomain(domain, value string, domainType uint8) error {
+func AddDomain(domain, value string, domainType uint8) error {
 	// checks if valid domain
 	var domainRegex = `^(?:[a-zA-Z0-9]{1,63}\.)*[a-zA-Z0-9]{1,63}$`
 	re := regexp.MustCompile(domainRegex)
@@ -48,7 +48,7 @@ func addDomain(domain, value string, domainType uint8) error {
 	return nil
 }
 
-func getDomain(domain string) (string, uint8, error) {
+func GetDomain(domain string) (string, uint8, error) {
 	// opening database
 	db, errOpen := pogreb.Open("domains", nil)
 	if errOpen != nil {
@@ -71,7 +71,7 @@ func getDomain(domain string) (string, uint8, error) {
 	return domainField.Value, domainField.Type, nil
 }
 
-func deleteDomain(domain string) error {
+func DeleteDomain(domain string) error {
 	// opening database
 	db, errOpen := pogreb.Open("domains", nil)
 	if errOpen != nil {
@@ -86,13 +86,13 @@ func deleteDomain(domain string) error {
 	return nil
 }
 
-func updateDomain(domain, value string, newType uint8) error {
-	errDel := deleteDomain(domain)
+func UpdateDomain(domain, value string, newType uint8) error {
+	errDel := DeleteDomain(domain)
 	if errDel != nil {
 		return errDel
 	}
 
-	errAdd := addDomain(domain, value, newType)
+	errAdd := AddDomain(domain, value, newType)
 	if errAdd != nil {
 		return errAdd
 	}

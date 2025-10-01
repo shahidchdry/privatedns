@@ -15,7 +15,7 @@ func addADomain(domain, ip string) error {
         return errors.New("Invalid IPV4 address")
     }
 
-    addDomain(domain, ip, 0)
+    AddDomain(domain, ip, 0)
     return nil
 }
 
@@ -28,7 +28,7 @@ func addAAAADomain(domain, ip string) error {
         return errors.New("Invalid IPV6 address")
     }
 
-    addDomain(domain, ip, 1)
+    AddDomain(domain, ip, 1)
     return nil
 }
 
@@ -48,6 +48,18 @@ func addCNAMEDomain(domain, cname string) error {
         return errors.New("Invalid CNAME")
     }
 
-    addDomain(domain, cname, 2)
+    AddDomain(domain, cname, 2)
     return nil
+}
+
+func CreateDomain(domain, value string, dnType uint8) error {
+	var err error
+	if dnType == 0 {
+		err = addADomain(domain, value)
+	} else if dnType == 1 {
+		err = addAAAADomain(domain, value)
+	} else {
+		err = addCNAMEDomain(domain, value)
+	}
+	return err
 }
