@@ -1,5 +1,3 @@
------
-
 # Privatedns API Documentation
 
 ## Introduction
